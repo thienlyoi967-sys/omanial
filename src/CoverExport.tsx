@@ -36,7 +36,7 @@ export default function CoverExport({ db, title, text }: { db: SupabaseClient; t
   }
   async function exportDocx() {
     const kids: Paragraph[] = []
-    if (cover) kids.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: 'png', data: await cover.blob.arrayBuffer(), transformation: { width: 560, height: Math.round(560 * cover.h / cover.w) } })] }))
+    if (cover) kids.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ data: await cover.blob.arrayBuffer(), transformation: { width: 560, height: Math.round(560 * cover.h / cover.w) } })] }))
     kids.push(new Paragraph({ text: head, heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER, spacing: { before: 400 } }))
     if (sub) kids.push(new Paragraph({ text: sub, alignment: AlignmentType.CENTER }))
     kids.push(new Paragraph({ text: [author, date].filter(Boolean).join(' · '), alignment: AlignmentType.CENTER }), new Paragraph({ children: [new PageBreak()] }))
